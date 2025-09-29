@@ -1,0 +1,56 @@
+
+const user = {
+    name: "Testaaja",
+    age: 35,
+    password: "salasana123"
+}
+
+type Credentials = {
+    name: string
+    password: string   
+}
+
+type LoginResponse = {
+    data?: {
+        name: string
+        age: number
+    }
+    error?: {
+        msg: string
+    }
+}
+
+function login(credentials:Credentials) : LoginResponse {
+    if(credentials.name === user.name && credentials.password === user.password){
+        return {
+            data: {
+                name: user.name,
+                age: user.age
+            }
+        }
+    }
+
+    return {
+        error: {
+            msg: "Tarkista käyttäjänimi ja salasana"
+        }
+    }
+}
+
+const {data, error} = login({
+    name: "Pena",
+    password: "asdasdasd"
+})
+
+if(error){
+    console.log("Näytetään käyttöliittymässä: ", error)
+}
+
+console.log("Tämän täytyy siis olla undefined: ", data)
+
+const userDataFromLogin = login({
+    name: "Testaaja",
+    password: "salasana123"
+})
+
+console.log(userDataFromLogin)
